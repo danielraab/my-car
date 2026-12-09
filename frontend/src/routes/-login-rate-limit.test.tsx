@@ -61,7 +61,7 @@ describe('rate-limited sign-in', () => {
   })
 
   it('reports a rate-limited passkey sign-in', async () => {
-    vi.stubGlobal('PublicKeyCredential', function PublicKeyCredential() {})
+    vi.stubGlobal('PublicKeyCredential', class {})
     Object.defineProperty(navigator, 'credentials', {
       configurable: true,
       value: { create: vi.fn(), get: vi.fn() },

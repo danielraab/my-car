@@ -16,7 +16,7 @@ const bytes = (...values: number[]) => new Uint8Array(values).buffer
 afterEach(() => vi.unstubAllGlobals())
 
 function stubCredentials(credentials: Partial<CredentialsContainer>) {
-  vi.stubGlobal('PublicKeyCredential', function PublicKeyCredential() {})
+  vi.stubGlobal('PublicKeyCredential', class {})
   vi.stubGlobal('navigator', { ...navigator, credentials })
 }
 

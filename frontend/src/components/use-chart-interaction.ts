@@ -49,15 +49,6 @@ export function useChartInteraction(count: number, hitTest: HitTest) {
     )
   }
 
-  const keys: Record<string, (index: number | null) => number | null> = {
-    ArrowRight: (index) =>
-      index === null ? 0 : Math.min(index + 1, count - 1),
-    ArrowLeft: (index) => (index === null ? 0 : Math.max(index - 1, 0)),
-    Home: () => 0,
-    End: () => count - 1,
-    Escape: () => null,
-  }
-
   return {
     active: current,
     areaProps: {
@@ -92,11 +83,33 @@ export function useChartInteraction(count: number, hitTest: HitTest) {
         setActive(null)
       },
       onKeyDown: (event: KeyboardEvent<HTMLDivElement>) => {
-        const next = keys[event.key]
-        if (!next || count === 0) return
+        const next = keyTarget(event.key, current, count)
+        if (next === undefined || count === 0) return
         event.preventDefault()
-        setActive(next(current))
+        setActive(next)
       },
     },
+  }
+}
+
+/** The index a navigation key moves to; undefined for keys it ignores. */
+function keyTarget(
+  key: string,
+  index: number | null,
+  count: number,
+): number | null | undefined {
+  switch (key) {
+    case 'ArrowRight':
+      return index === null ? 0 : Math.min(index + 1, count - 1)
+    case 'ArrowLeft':
+      return index === null ? 0 : Math.max(index - 1, 0)
+    case 'Home':
+      return 0
+    case 'End':
+      return count - 1
+    case 'Escape':
+      return null
+    default:
+      return undefined
   }
 }

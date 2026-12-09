@@ -141,12 +141,12 @@ beforeEach(async () => {
   pdfjs.opened = 0
 })
 
-describe('AttachmentQueue', () => {
-  function Harness() {
-    const queue = useAttachmentQueue()
-    return <AttachmentQueue queue={queue} disabled={false} />
-  }
+function Harness() {
+  const queue = useAttachmentQueue()
+  return <AttachmentQueue queue={queue} disabled={false} />
+}
 
+describe('AttachmentQueue', () => {
   it('shows the downscaling hint, queues accepted files and names refused ones', async () => {
     backend()
     const user = userEvent.setup({ applyAccept: false })
