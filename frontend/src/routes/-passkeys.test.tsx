@@ -73,7 +73,7 @@ function stubWebAuthn(credentials: {
   create?: () => Promise<unknown>
   get?: () => Promise<unknown>
 }) {
-  vi.stubGlobal('PublicKeyCredential', function PublicKeyCredential() {})
+  vi.stubGlobal('PublicKeyCredential', class {})
   Object.defineProperty(navigator, 'credentials', {
     configurable: true,
     value: {
