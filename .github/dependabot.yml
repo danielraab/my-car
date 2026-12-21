@@ -7,7 +7,12 @@ updates:
     directory: "/backend"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 10
+    cooldown:
+      default-days: 3
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "backend"
     commit-message:
       prefix: "chore(backend)"
     groups:
@@ -21,7 +26,12 @@ updates:
     directory: "/frontend"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 10
+    cooldown:
+      default-days: 3
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "frontend"
     commit-message:
       prefix: "chore(frontend)"
     groups:
@@ -35,6 +45,12 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 3
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "ci"
     commit-message:
       prefix: "ci"
     groups:
@@ -48,5 +64,16 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 3
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "docker"
     commit-message:
       prefix: "build"
+    groups:
+      docker-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
